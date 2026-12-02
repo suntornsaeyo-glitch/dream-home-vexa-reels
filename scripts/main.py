@@ -90,7 +90,7 @@ def gemini_script(title,desc,punchline,genre,affiliate=None):
     return fallback,'template'
 
 def openai_image(key,prompt,file):
-    model=os.getenv('IMAGE_MODEL','gpt-image-1-mini')
+    model=os.getenv('IMAGE_MODEL','gpt-image-2.6-flare')
     payload={'model':model,'prompt':prompt,'size':'1024x1536','quality':'medium','n':1}
     data=reqpost('https://api.openai.com/v1/images/generations',headers={'Authorization':'Bearer '+key},json=payload).json()
     raw=base64.b64decode(data['data'][0]['b64_json']); file.write_bytes(raw)
@@ -98,7 +98,7 @@ def openai_image(key,prompt,file):
 
 def openai_image_reference(key,prompt,reference,file):
     """Generate a changed camera view based on the original house photo."""
-    model=os.getenv('IMAGE_MODEL','gpt-image-1-mini')
+    model=os.getenv('IMAGE_MODEL','gpt-image-2.6-flare')
     with open(reference,'rb') as fh:
         r=requests.post('https://api.openai.com/v1/images/edits',
             headers={'Authorization':'Bearer '+key},

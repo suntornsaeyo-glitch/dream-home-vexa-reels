@@ -36,7 +36,7 @@ jobs:
       VOICE_ESTIMATE_USD: ${{ vars.VOICE_ESTIMATE_USD }}
       IMAGES_PER_REEL: ${{ vars.IMAGES_PER_REEL }}
       DAILY_SPEND_CAP_USD: ${{ vars.DAILY_SPEND_CAP_USD }}
-      IMAGE_MODEL: gpt-image-1-mini
+      IMAGE_MODEL: gpt-image-2.6-flare
       VOICE_MODEL: gpt-4o-mini-tts
       VOICE_NAME: onyx
       USE_PAID_VOICE: 'true'
